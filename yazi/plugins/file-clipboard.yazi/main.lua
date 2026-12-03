@@ -118,34 +118,40 @@ function M:copy()
 
 	ya.dbg("Clipboard", "cmd", cmd)
 
+	local program, command_args
 	if ya.target_os() == "windows" then
-		local _, err = self:run_command("powershell.exe", { "-NoProfile", "-NonInteractive", "-Sta", "-Command", cmd })
-		if err then
-			return self:notify_error(err)
+		program = "powershell.exe"
+		command_args = { "-NoProfile", "-NonInteractive", "-Sta", "-Command", cmd }
+	else
+		program = "sh"
+		command_args = { "-c", cmd, "--" }
+		for _, arg in ipairs(args) do
+			table.insert(command_args, arg)
 		end
-		return
 	end
 
-	local sh_args = { "-c", cmd, "--" }
-	for _, arg in ipairs(args) do
-		table.insert(sh_args, arg)
-	end
-
-	-- On Wayland, wl-copy forks to background but keeps stderr open,
-	-- causing output() to block until the forked process exits. Command:output()
-	-- always pipes stdout/stderr, so use spawn()/wait() instead.
+	-- xclip and wl-copy can keep stdout/stderr open in the background to serve
+	-- the clipboard. Wait for the command's exit status without capturing those streams.
 	local run_opts = nil
-	if ya.target_os() == "linux" and self:linux_display_server() == "wayland" then
+	if display_server == "x11" or display_server == "wayland" then
 		run_opts = {
 			capture_output = false,
 			stdout = Command.NULL,
 			stderr = Command.NULL,
 		}
 	end
-	local _, err = self:run_command("sh", sh_args, run_opts)
-	if err then
-		return self:notify_error(err)
+	local _, run_err = self:run_command(program, command_args, run_opts)
+	if run_err then
+		return self:notify_error(run_err)
 	end
+
+	local files = #paths == 1 and "file" or "files"
+	ya.notify({
+		title = "Clipboard",
+		content = string.format("Copied %d %s to system clipboard", #paths, files),
+		timeout = 2,
+		level = "info",
+	})
 end
 
 ---@return string? cmd
