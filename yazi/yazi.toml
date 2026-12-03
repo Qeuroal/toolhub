@@ -12,6 +12,9 @@ imageedit = [
 pdf = [
   { run = 'okular %s1', desc = "Okular", orphan = true, for = "linux" },
 ]
+typora = [
+  { run = 'typora %s', desc = "Typora", orphan = true, for = "linux" },
+]
 open = [
   { run = 'env LANGUAGE=zh_CN:zh LC_ALL=zh_CN.UTF-8 LANG=zh_CN.UTF-8 xdg-open %s1', desc = "Open", for = "linux" },
   { run = 'open %s', desc = "Open", for = "macos" },
@@ -56,6 +59,9 @@ rules = [
   { url = "*.{doc,docx,xls,xlsx,ppt,pptx}", use = [ "open", "reveal" ] },
   # MPEG transport stream
   { url = "*.ts", use = [ "play", "reveal" ] },
+  # Markdown
+  { url = "*.{md,markdown}", use = [ "edit", "typora", "open", "reveal" ] },
+  { mime = "text/{markdown,x-markdown}", use = [ "edit", "typora", "open", "reveal" ] },
   # Text
   { mime = "text/*", use = [ "edit", "open", "reveal" ] },
   # Image
