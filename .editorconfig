@@ -6,14 +6,11 @@ indent_style = space
 tab_width = 2
 charset = utf-8
 
-[assets/wezterm]
-indent_style = 3
-
 [Makefile]
 indent_style = tab
 
 [*.md]
-tab_width = 3
+tab_width = 4
 
 [assets/dotfiles/*]
 tab_width = 2
