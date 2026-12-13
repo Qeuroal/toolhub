@@ -10,6 +10,7 @@ prepend_keymap = [
   { on = [ "g", "c", "m" ], run = "cd ~/.config/mihomo", desc = "Go ~/.config/mihomo" },
   { on = [ "e", "c", "p" ], run = "shell --block -- nvim ~/.config/pithy_custom_config", desc = "Edit ~/.config/pithy_custom_config" },
   { on = [ "e", "s", "c" ], run = "shell --block -- nvim ~/.ssh/config", desc = "Edit ~/.ssh/config" },
+  { on = [ "e", "t" ], run = "shell --block -- nvim ~/.config/pithy_scratch/todolist.md", desc = "Edit todolist.md" },
   { on = [ "c", "m" ], run = "plugin chmod", desc = "Chmod on selected files" },
 
   #{{{> plugins
