@@ -1,0 +1,6 @@
+.DS_Store
+test.sh
+tmp*
+tags
+.aider*
+*.bak
